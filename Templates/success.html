@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAILWAY PROJECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Styles/common.css">
+    <link rel="stylesheet" href="../Styles/success.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="mainDiv">
+        <div class="leftMainDiv" >
+            <p class="nav-logo" id="refreshPage">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="13" rx="2"/>
+                    <path d="M3 12h18M8 19l-1.5 2M16 19l1.5 2M12 16v3"/>
+                    <circle cx="7.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="16.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                Step Railway
+            </p>
+        </div>
+        <div class="rightMainDiv">
+            <div class="nav-buttons">
+                <button class="nav-link" id="checkTicketBtn">ბილეთის შემოწმება / დაბრუნება</button>
+                <button class="nav-link nav-link-auth" id="authBtn">შესვლა / რეგისტრაცია</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- STEPS -->
+<div class="steps-bar">
+    <div class="step done">Order</div>
+    <div class="step-line done"></div>
+    <div class="step done">Summary</div>
+    <div class="step-line done"></div>
+    <div class="step done">Payment</div>
+    <div class="step-line done"></div>
+    <div class="step active">Done</div>
+</div>
+
+<!-- MAIN -->
+<div class="success-layout">
+
+    <div class="success-header">
+        <div class="check-icon">✓</div>
+        <h1 class="success-title">გადახდა წარმატებით დასრულდა</h1>
+    </div>
+
+    <div class="ticket-card">
+
+        <div class="ticket-top">
+            <span class="company-name">Step Railway</span>
+            <div class="ticket-ids">
+                <span>ბილეთის ნომერი: <strong id="ticketId">—</strong></span>
+                <span>გასვლის თარიღი: <strong id="ticketDate">—</strong></span>
+            </div>
+        </div>
+
+        <!-- მატარებლის ინფო -->
+        <div class="train-info-grid">
+            <div class="info-cell">
+                <span class="info-label">გამგზავრება:</span>
+                <span class="info-value" id="trainDeparture">—</span>
+            </div>
+            <div class="info-cell">
+                <span class="info-label">ჩასვლა:</span>
+                <span class="info-value" id="trainArrive">—</span>
+            </div>
+            <div class="info-cell">
+                <span class="info-label">გასვლის თარიღი:</span>
+                <span class="info-value" id="trainDate">—</span>
+            </div>
+        </div>
+
+        <!-- საკონტაქტო -->
+        <div class="section-title">საკონტაქტო ინფორმაცია:</div>
+        <div class="contact-grid">
+            <div class="contact-cell">
+                <span class="info-label">E-mail:</span>
+                <span class="info-value" id="contactEmail">—</span>
+            </div>
+            <div class="contact-cell">
+                <span class="info-label">ტელ. ნომერი:</span>
+                <span class="info-value" id="contactPhone">—</span>
+            </div>
+        </div>
+
+        <!-- მგზავრები -->
+        <div class="section-title">მგზავრები</div>
+        <table class="persons-table">
+            <thead>
+                <tr>
+                    <th>სახელი</th>
+                    <th>გვარი</th>
+                    <th>პირადი ნომერი:</th>
+                    <th>ადგილი:</th>
+                    <th>ვაგონის N:</th>
+                </tr>
+            </thead>
+            <tbody id="personsList"></tbody>
+        </table>
+
+        <!-- Payment info -->
+        <div class="section-title">გადახდის ინფორმაცია:</div>
+        <div class="payment-info-row">
+            <span class="info-label">Credit Card -</span>
+            <span class="card-dots">-----------</span>
+            <span class="info-label">სულ გადახდილი</span>
+            <strong class="price-total" id="ticketPrice">—</strong>
+        </div>
+
+        <!-- disclaimer -->
+        <div class="disclaimer">
+            <p>ინვოისი არის ოფიციალური ძალის მქონე, ხელმოწერისა და ბეჭდის გარეშე.</p>
+            <p class="disclaimer-link">გადახდა წარმატებით შესრულდა, ბილეთის შემოწმება ან დაბრუნება შეგიძლიათ ბილეთის ნომრით.</p>
+        </div>
+
+    </div>
+
+    <div class="action-btns">
+        <button class="btn-download" id="downloadBtn">📄 PDF ჩამოტვირთვა</button>
+        <button class="btn-home" id="homeBtn">მთავარ გვერდზე დაბრუნება</button>
+    </div>
+
+</div>
+
+<footer>
+    <span class="footer-logo">Step Railway</span>
+    <span class="footer-copy">©2023 <b>Step Railway. ყველა უფლება დაცულია.</b></span>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="../JS/success.js"></script>
+</body>
+</html>

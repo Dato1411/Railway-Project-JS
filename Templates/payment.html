@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAILWAY PROJECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Styles/common.css">
+    <link rel="stylesheet" href="../Styles/payment.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="mainDiv">
+        <div class="leftMainDiv" >
+            <p class="nav-logo" id="refreshPage">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="13" rx="2"/>
+                    <path d="M3 12h18M8 19l-1.5 2M16 19l1.5 2M12 16v3"/>
+                    <circle cx="7.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="16.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                Step Railway
+            </p>
+        </div>
+        <div class="rightMainDiv">
+            <div class="nav-buttons">
+                <button class="nav-link" id="checkTicketBtn">ბილეთის შემოწმება / დაბრუნება</button>
+                <button class="nav-link nav-link-auth" id="authBtn">შესვლა / რეგისტრაცია</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- BLUE BAND -->
+<div class="blue-band">
+    <button class="back-btn" id="backBtn">← უკან დაბრუნება</button>
+    <p class="band-title">გადახდის გვერდი</p>
+</div>
+
+<!-- MAIN -->
+<div class="payment-layout">
+    <div class="payment-card">
+
+        <div class="total-row">
+            <span class="total-label">სულ გადასახდელი:</span>
+            <span class="total-amount" id="totalAmount">0.00₾</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ბარათის ნომერი -->
+        <div class="field-group">
+            <label class="field-label">ბარათის ნომერი <span class="required">*</span></label>
+            <input class="field-input" type="text" id="cardNumber" placeholder="2456 1665 5155 5151" maxlength="19">
+            <span class="field-error" id="cardNumberError"></span>
+        </div>
+
+        <!-- მოქმედების ვადა + CVC -->
+        <div class="two-col">
+            <div class="field-group">
+                <label class="field-label">მოქმედების ვადა <span class="required">*</span></label>
+                <input class="field-input" type="text" id="cardExpiry" placeholder="DD/MM/YY" maxlength="8">
+                <span class="field-error" id="cardExpiryError"></span>
+            </div>
+            <div class="field-group">
+                <label class="field-label">CVC / CVV</label>
+                <input class="field-input" type="text" id="cardCvc" placeholder="•••" maxlength="3">
+                <span class="field-error" id="cardCvcError"></span>
+            </div>
+        </div>
+
+        <!-- ბარათის მფლობელი -->
+        <div class="field-group">
+            <label class="field-label">ბარათის მფლობელი</label>
+            <input class="field-input" type="text" id="cardHolder" placeholder="J. Smith">
+        </div>
+
+        <button class="btn-pay" id="payBtn">გადახდა</button>
+
+    </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-overlay" id="successOverlay">
+    <div class="success-modal">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">ბილეთი წარმატებით დაიჯავშნა!</h2>
+        <p class="success-sub" id="successSub">თქვენი ბილეთი დარეგისტრირდა.</p>
+        <button class="btn-home" id="homeBtn">მთავარ გვერდზე დაბრუნება</button>
+    </div>
+</div>
+
+<footer>
+    <span class="footer-logo">Step Railway</span>
+    <span class="footer-copy">©2023 <b>Step Railway. ყველა უფლება დაცულია.</b></span>
+</footer>
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../JS/payment.js"></script>
+</body>
+</html>

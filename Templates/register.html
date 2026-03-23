@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAILWAY PROJECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Styles/common.css">
+    <link rel="stylesheet" href="../Styles/login.css">
+    <style>
+        .mainDiv { justify-content: space-between; }
+        .rightMainDiv { justify-content: flex-end; }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="mainDiv">
+        <div class="leftMainDiv" id="refreshPage">
+            <p class="nav-logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="13" rx="2"/>
+                    <path d="M3 12h18M8 19l-1.5 2M16 19l1.5 2M12 16v3"/>
+                    <circle cx="7.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="16.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                Step Railway
+            </p>
+        </div>
+        <div class="rightMainDiv">
+            <div class="nav-buttons">
+                <button class="nav-link" id="checkTicketBtn">ბილეთის შემოწმება / დაბრუნება</button>
+                <button class="nav-link nav-link-auth" id="authBtn">შესვლა / რეგისტრაცია</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="auth-layout">
+    <div class="auth-card">
+        <h1 class="auth-title">რეგისტრაცია</h1>
+        <p class="auth-sub">შექმენით ანგარიში</p>
+
+        <div class="field-group">
+            <label class="field-label">ტელეფონის ნომერი</label>
+            <input class="field-input" type="tel" id="phoneNumber" placeholder="შეიყვანეთ ნომერი">
+            <span class="field-error" id="phoneError"></span>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">პაროლი</label>
+            <div class="password-wrap">
+                <input class="field-input" type="password" id="password" placeholder="შეიყვანეთ პაროლი">
+                <button class="toggle-pass" type="button" data-target="password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">პაროლის დადასტურება</label>
+            <div class="password-wrap">
+                <input class="field-input" type="password" id="confirmPassword" placeholder="გთხოვთ გაიმეოროთ პაროლი">
+                <button class="toggle-pass" type="button" data-target="confirmPassword"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <span class="field-error" id="confirmError"></span>
+        </div>
+
+        <button class="btn-auth" id="registerBtn">რეგისტრაცია</button>
+
+        <p class="auth-switch">უკვე გაქვთ ანგარიში? <a href="./login.html">შესვლა</a></p>
+    </div>
+</div>
+
+<footer>
+    <span class="footer-logo">Step Railway</span>
+    <span class="footer-copy">©2023 <b>Step Railway. ყველა უფლება დაცულია.</b></span>
+</footer>
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../JS/register.js"></script>
+</body>
+</html>

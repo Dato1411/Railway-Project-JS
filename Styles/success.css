@@ -1,0 +1,328 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f5f6fa;
+}
+
+/* ─── STEPS BAR ─── */
+.steps-bar {
+    background: #fff;
+    border-bottom: 1px solid #e8eaf0;
+    padding: 1rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-top: 4rem;
+}
+.step {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #bbb;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+.step.done {
+    color: #888;
+}
+.step.active {
+    background: var(--dark);
+    color: #fff;
+}
+.step-line {
+    width: 40px;
+    height: 2px;
+    background: #e8eaf0;
+}
+.step-line.done {
+    background: var(--dark);
+}
+
+/* ─── LAYOUT ─── */
+.success-layout {
+    max-width: 700px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.5rem;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ─── SUCCESS HEADER ─── */
+.success-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.check-icon {
+    width: 52px;
+    height: 52px;
+    background: #2e7d32;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.8rem;
+}
+.success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+/* ─── TICKET CARD ─── */
+.ticket-card {
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-radius: 14px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+}
+.ticket-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.company-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+.ticket-ids {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    text-align: right;
+}
+.ticket-ids span {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.72rem;
+    color: #888;
+}
+.ticket-ids strong {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+/* ─── TRAIN INFO GRID ─── */
+.train-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid #e8eaf0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+}
+.info-cell {
+    padding: 0.8rem 1rem;
+    border-right: 1px solid #e8eaf0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.info-cell:last-child { border-right: none; }
+
+/* ─── SECTION TITLE ─── */
+.section-title {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 0.7rem;
+    margin-top: 1.2rem;
+}
+.info-label {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.7rem;
+    color: #888;
+}
+.info-value {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* ─── CONTACT ─── */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid #e8eaf0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+.contact-cell {
+    padding: 0.8rem 1rem;
+    border-right: 1px solid #e8eaf0;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+.contact-cell:last-child { border-right: none; }
+
+/* ─── PERSONS TABLE ─── */
+.persons-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.5rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.75rem;
+}
+.persons-table th {
+    background: #f7f8fc;
+    border: 1px solid #e8eaf0;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    color: #666;
+    font-weight: 600;
+}
+.persons-table td {
+    border: 1px solid #e8eaf0;
+    padding: 0.6rem 0.8rem;
+    color: var(--dark);
+}
+
+/* ─── PAYMENT INFO ─── */
+.payment-info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border: 1px solid #e8eaf0;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+}
+.card-dots {
+    font-family: monospace;
+    color: #aaa;
+    font-size: 0.9rem;
+    flex: 1;
+}
+.price-total {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+}
+
+/* ─── DISCLAIMER ─── */
+.disclaimer {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.68rem;
+    color: #aaa;
+    line-height: 1.5;
+    text-align: center;
+    padding-top: 0.8rem;
+    border-top: 1px solid #f0f0f0;
+}
+.disclaimer-link { color: #c00; margin-top: 0.3rem; }
+
+/* ─── HOME BUTTON ─── */
+.btn-home {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.9rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-align: center;
+}
+.btn-home:hover { opacity: 0.88; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+    .payment-info-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .steps-bar { padding: 1rem 1rem; gap: 0;  }
+    .step { font-size: 0.65rem; padding: 0.3rem 0.6rem; }
+    .step-line { width: 20px; }
+    .ticket-card { padding: 1.2rem 1rem; }
+    .train-info-grid { grid-template-columns: 1fr; }
+    .info-cell { border-right: none; border-bottom: 1px solid #e8eaf0; }
+    .info-cell:last-child { border-bottom: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-cell { border-right: none; border-bottom: 1px solid #e8eaf0; }
+    .contact-cell:last-child { border-bottom: none; }
+    .persons-table { font-size: 0.65rem; }
+    .persons-table th, .persons-table td { padding: 0.4rem 0.5rem; }
+    .persons-table thead tr { display: none; }
+    .persons-table tr { display: block; border: 1px solid #e8eaf0; border-radius: 8px; margin-bottom: 0.6rem; padding: 0.5rem; }
+    .persons-table td { display: flex; justify-content: space-between; border: none; border-bottom: 1px solid #f0f0f0; padding: 0.3rem 0.5rem; }
+    .persons-table td:last-child { border-bottom: none; }
+    .persons-table td::before { content: attr(data-label); font-weight: 600; color: #888; font-size: 0.65rem; }
+}
+
+/* ─── ACTION BUTTONS ─── */
+.action-btns {
+    display: flex;
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    width: 100%;
+}
+.btn-download {
+    flex: 1;
+    background: #fff;
+    color: var(--dark);
+    border: 2px solid var(--dark);
+    border-radius: 10px;
+    padding: 0.9rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+.btn-download:hover { background: var(--dark); color: #fff; }
+.btn-download:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-home {
+    flex: 1;
+    display: block;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.9rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-align: center;
+}
+.btn-home:hover { opacity: 0.88; }
+
+
+@media screen and (max-width:768px) {
+    .steps-bar {
+        margin-top: 7rem;
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    .steps-bar {
+        margin-top: 9rem;
+    }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAILWAY PROJECT</title>
+    <link rel="stylesheet" href="../Styles/getDeparture.css">
+    <link rel="stylesheet" href="../Styles/common.css">
+</head>
+<body>
+    
+    <!-- NAV -->
+    <nav>
+    <div class="mainDiv">
+        <div class="leftMainDiv">
+            <p class="nav-logo" id="refreshPage">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="3" width="18" height="13" rx="2"/>
+      <path d="M3 12h18M8 19l-1.5 2M16 19l1.5 2M12 16v3"/>
+      <circle cx="7.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="16.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    Step Railway
+</p>
+        </div>
+        <div class="rightMainDiv">
+            <div class="nav-buttons">
+                <button class="nav-link" id="checkTicketBtn">ბილეთის შემოწმება / დაბრუნება</button>
+                <button class="nav-link nav-link-auth" id="authBtn">შესვლა / რეგისტრაცია</button>
+            </div>
+        </div>
+    </div>
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+<div class="page-header">
+  <button class="back-btn" id="backBtn">უკან დაბრუნება</button>
+  <div class="header-top">
+    <div>
+      <p class="header-eyebrow">ძიების შედეგები</p>
+      <h1 class="header-title">მატარებლის <em>ბილეთები</em></h1>
+      <p class="header-note">მატარებლის ბილეთების შესაძენად დაგჭირდებათ თითოეული მგზავრის პირადი ინფორმაცია.</p>
+    </div>
+    <div class="header-badge" id="searchSummary">
+      <div class="badge-row">
+        <span>საიდან:</span>
+        <strong id="summaryFrom">თბილისი</strong>
+      </div>
+      <div class="badge-row">
+        <span>სად:</span>
+        <strong id="summaryTo">ბათუმი</strong>
+      </div>
+      <div class="badge-row">
+        <span>თარიღი:</span>
+        <strong id="summaryDate">—</strong>
+      </div>
+      <div class="badge-row">
+        <span>მგზავრები:</span>
+        <strong id="summaryPassengers">1</strong>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- MAIN -->
+<main class="main">
+  <div class="section-top fade-up">
+    <h2 class="section-title">აირჩიეთ მატარებელი</h2>
+    <span class="results-count" id="resultsCount">3 მატარებელი</span>
+  </div>
+ 
+  <div class="trains-list" id="trainsList">
+  </div>
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🚂</div>
+    <div class="empty-title">ვერცერთი მატარებელი ვერ მოიძებნა</div>
+    <div class="empty-sub">სცადეთ სხვა თარიღი ან მიმართულება</div>
+  </div>
+ 
+</main>
+
+
+    
+
+
+    <footer>
+  <span class="footer-logo">Step Railway</span>
+  <span class="footer-copy">©2023 <b>Step Railway. ყველა უფლება დაცულია.</b></span>
+</footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../JS/getDeparture.js"></script>
+</body>
+</html>

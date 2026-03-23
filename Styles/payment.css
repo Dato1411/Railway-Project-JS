@@ -1,0 +1,207 @@
+/* ─── BLUE BAND ─── */
+.blue-band {
+    background: var(--dark);
+    padding: 5.5rem 4rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.band-title {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(236,239,241,0.9);
+    letter-spacing: 0.04em;
+}
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(236,239,241,0.5);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+    width: fit-content;
+}
+.back-btn:hover { color: var(--light); }
+
+/* ─── LAYOUT ─── */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f5f6fa;
+}
+.payment-layout {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 2rem 4rem;
+    flex: 1;
+}
+
+/* ─── PAYMENT CARD ─── */
+.payment-card {
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-radius: 16px;
+    padding: 2.4rem 2.8rem;
+    width: 100%;
+    max-width: 560px;
+}
+.total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.6rem;
+}
+.total-label {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.85rem;
+    color: #555;
+}
+.total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+.divider {
+    border: none;
+    border-top: 1px solid #e8eaf0;
+    margin-bottom: 1.8rem;
+}
+
+/* ─── FIELDS ─── */
+.field-group {
+    margin-bottom: 1.2rem;
+}
+.field-label {
+    display: block;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 0.5rem;
+}
+.required { color: #c62828; }
+.field-input {
+    width: 100%;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.9rem;
+    color: #333;
+    background: #f7f8fc;
+    border: 1.5px solid #e8eaf0;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+.field-input:focus { border-color: var(--dark); }
+.field-input::placeholder { color: #bbb; }
+.field-input.error { border-color: #c62828; }
+.field-error {
+    display: block;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.7rem;
+    color: #c62828;
+    margin-top: 0.3rem;
+    min-height: 1rem;
+}
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* ─── PAY BUTTON ─── */
+.btn-pay {
+    width: 100%;
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.8rem;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+}
+.btn-pay:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-pay:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ─── SUCCESS MODAL ─── */
+.success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.success-overlay.active { display: flex; }
+.success-modal {
+    background: #fff;
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.15);
+}
+.success-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--dark);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+.success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.7rem;
+}
+.success-sub {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.82rem;
+    color: #888;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+.btn-home {
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem 2rem;
+    font-family: 'Noto Sans Georgian', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.btn-home:hover { opacity: 0.88; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+    .payment-card { padding: 1.8rem 1.4rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .blue-band { padding: 9rem 1.5rem 1.5rem; }
+}

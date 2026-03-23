@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAILWAY PROJECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Styles/common.css">
+    <link rel="stylesheet" href="../Styles/getVagon.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="mainDiv">
+        <div class="leftMainDiv">
+            <p class="nav-logo" id="refreshPage">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="13" rx="2"/>
+                    <path d="M3 12h18M8 19l-1.5 2M16 19l1.5 2M12 16v3"/>
+                    <circle cx="7.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="16.5" cy="16" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                Step Railway
+            </p>
+        </div>
+        <div class="rightMainDiv">
+            <div class="nav-buttons">
+                <button class="nav-link" id="checkTicketBtn">ბილეთის შემოწმება / დაბრუნება</button>
+                <button class="nav-link nav-link-auth" id="authBtn">შესვლა / რეგისტრაცია</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- BLUE BAND -->
+<div class="blue-band">
+    <button class="back-btn" id="backBtn">← უკან დაბრუნება</button>
+    <p class="band-title">მგზავრების მონაცემები</p>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+
+        <!-- TRAIN INFO -->
+        <div class="section-card">
+            <h2 class="section-heading">შეიყვანეთ თქვენი მონაცემები</h2>
+            <div class="train-info-row">
+                <div class="train-info-left">
+                    <span class="train-info-number" id="infoNumber">—</span>
+                    <span class="train-info-name" id="infoName">—</span>
+                </div>
+                <div class="train-info-times">
+                    <span class="train-info-time" id="infoDeparture">—</span>
+                    <span class="train-info-station" id="infoFrom">—</span>
+                </div>
+                <div class="train-info-times">
+                    <span class="train-info-time" id="infoArrive">—</span>
+                    <span class="train-info-station" id="infoTo">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="section-card">
+            <h2 class="section-heading">საკონტაქტო ინფორმაცია</h2>
+            <div class="contact-grid">
+                <input class="field-input" type="email" placeholder="იმეილი" id="contactName">
+                <input class="field-input" type="tel" placeholder="ტელეფონის ნომერი" id="contactPhone">
+            </div>
+        </div>
+
+        <!-- PASSENGERS -->
+        <div class="section-card">
+            <h2 class="section-heading">მგზავრების ინფორმაცია</h2>
+            <div id="passengersList"></div>
+        </div>
+
+        <!-- BAGGAGE -->
+        <div class="section-card baggage-card">
+            <div class="baggage-item">
+                <div class="baggage-icon">🎒</div>
+                <div class="baggage-text">
+                    <strong>Personal Item</strong>
+                    <span>Purse, small backpack, briefcase</span>
+                    <span class="included">✔ Included</span>
+                </div>
+            </div>
+            <div class="baggage-item">
+                <div class="baggage-icon">🧳</div>
+                <div class="baggage-text">
+                    <strong>Carry-on bag</strong>
+                    <span>Fits in overhead bin or under the seat</span>
+                    <span class="included">✔ Included</span>
+                </div>
+            </div>
+            <div class="baggage-item">
+                <div class="baggage-icon">🗃️</div>
+                <div class="baggage-text">
+                    <strong>Checked Bags</strong>
+                    <span>Larges Bag Purse, small backpack</span>
+                    <span class="not-included">✖ Not Included</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-col">
+        <div class="invoice-card">
+            <h3 class="invoice-title">ინვოისი</h3>
+            <div class="invoice-row">
+                <span>ადგილი</span>
+                <span>ფასი</span>
+            </div>
+            <div class="invoice-divider"></div>
+            <div class="invoice-row total-row">
+                <span>სულ:</span>
+                <strong id="invoiceTotal">0.00₾</strong>
+            </div>
+            <label class="invoice-check">
+                <input type="checkbox" id="agreeCheck">
+                <span>წესები და პირობები</span>
+            </label>
+            <button class="btn-register" id="registerBtn">ბილეთის რეგისტრაცია</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="seat-modal-overlay" id="modalOverlay">
+    <div class="seat-modal">
+        <div class="seat-modal-header">
+            <h3 id="modalTitle">აირჩიეთ ვაგონი</h3>
+            <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <div class="seat-modal-body">
+
+            <!-- ეკრანი 1: ვაგონები -->
+            <div id="screenVagons">
+                <p class="modal-sub">აირჩიეთ ვაგონის კლასი</p>
+                <div class="vagon-btns" id="vagonBtns"></div>
+            </div>
+
+            <!-- ეკრანი 2: ადგილები -->
+            <div id="screenSeats">
+                <button class="btn-back-vagon" id="backToVagons">← ვაგონის შეცვლა</button>
+                <p class="modal-sub" id="seatsSubtitle"></p>
+                <div class="train-layout" id="seatsGrid"></div>
+                <div class="modal-legend">
+                    <div class="legend-item"><div class="legend-dot free"></div><span>თავისუფალი</span></div>
+                    <div class="legend-item"><div class="legend-dot occupied"></div><span>დაკავებული</span></div>
+                    <div class="legend-item"><div class="legend-dot selected"></div><span>არჩეული</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    <span class="footer-logo">Step Railway</span>
+    <span class="footer-copy">©2023 <b>Step Railway. ყველა უფლება დაცულია.</b></span>
+</footer>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../JS/getVagon.js"></script>
+</body>
+</html>
